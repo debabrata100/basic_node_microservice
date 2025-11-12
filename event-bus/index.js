@@ -32,6 +32,7 @@ app.post("/events", (req, res) => {
 });
 
 app.get("/events", (req, res) => {
+  console.log("events list requested");
   res.send(events);
 });
 

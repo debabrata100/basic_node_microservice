@@ -15,7 +15,7 @@ app.post("/posts/create", async (req, res) => {
   const id = randomBytes(4).toString("hex");
   posts[id] = { id, title };
 
-  await axios.post("http://localhost:4002/events", {
+  await axios.post("http://event-bus-srv:4002/events", {
     type: "PostCreated",
     data: { id, title },
   });
@@ -29,5 +29,5 @@ app.post("/events", (req, res) => {
 });
 
 app.listen(4004, () => {
-  console.log("Server is running on port 4004");
+  console.log("POST server is running on port 4004");
 });

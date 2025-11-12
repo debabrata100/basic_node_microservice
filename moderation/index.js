@@ -16,7 +16,7 @@ app.post("/events", (req, res) => {
     const updatedStatus = content.includes("vulgar") ? "rejected" : "approved";
 
     // Emit CommentModerated event
-    axios.post("http://localhost:4001/events", {
+    axios.post("http://comments-srv:4001/events", {
       type: "CommentModerated",
       data: { id, content, postId, status: updatedStatus },
     });

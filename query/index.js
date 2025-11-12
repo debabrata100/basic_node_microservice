@@ -47,7 +47,7 @@ app.post("/events", (req, res) => {
 
 app.listen(4005, async () => {
   try {
-    const res = await axios.post("http://localhost:4002/events");
+    const res = await axios.get("http://event-bus-srv:4002/events");
     for (let event of res.data) {
       console.log("Processing event", event.type);
       handleEvents(event);

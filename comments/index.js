@@ -24,7 +24,7 @@ app.post("/posts/:id/comments", (req, res) => {
   const status = "pending";
   comments.push({ id, content, status });
   commentsByPost[postId] = comments;
-  axios.post("http://localhost:4002/events", {
+  axios.post("http://event-bus-srv:4002/events", {
     type: "CommentCreated",
     data: { id, content, postId, status },
   });
@@ -39,7 +39,7 @@ app.post("/events", async (req, res) => {
     const comments = commentsByPost[postId];
     const comment = comments.find((comment) => comment.id === id);
     comment.status = status;
-    await axios.post("http://localhost:4002/events", {
+    await axios.post("http://event-bus-srv:4002/events", {
       type: "CommentUpdated",
       data: {
         postId,
@@ -51,5 +51,5 @@ app.post("/events", async (req, res) => {
 });
 
 app.listen(4001, () => {
-  console.log("Server is running on port 4001");
+  console.log("comments is running on port 4001");
 });

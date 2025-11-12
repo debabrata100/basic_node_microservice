@@ -22,9 +22,9 @@ metadata:
   name: query-srv
 spec:
   selector:
-    app: moderation
+    app: query
   ports:
-    - name: moderation
+    - name: query
       protocol: TCP
       port: 4005
       targetPort: 4005
